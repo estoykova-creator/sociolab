@@ -39,16 +39,24 @@ def get_available_models():
 
 def pick_default_model_index(models):
     preferred = [
-        "gemini-2.5-flash",
-        "gemini-2.5-flash-lite",
-        "gemini-2.0-flash",
-        "gemini-1.5-flash",
+        "gemini-3.5-flash-lite",
+        "gemini-3.8-flash",
+        "gemini-3.7-flash",
+        "gemini-3.6-flash",
     ]
     for name in preferred:
         if name in models:
             return models.index(name)
     for i, m in enumerate(models):
-        if "flash" in m.lower():
+        low = m.lower()
+        if (
+            "flash" in low
+            and "2.5" not in low
+            and "2.0" not in low
+            and "1.5" not in low
+            and "omni" not in low
+            and "transcribe" not in low
+        ):
             return i
     return 0
 
